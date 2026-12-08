@@ -26,3 +26,17 @@ Defaults live in `services/data_analyzer.py` (`DEFAULT_RULES`). Create a `rules.
 
 ## Privacy
 Uploaded files are deleted right after analysis. Only aggregate counts (never cell values) are sent to the AI service, and only if `LLM_API_KEY` is set. Reports are never published automatically.
+
+
+## Project documentation
+
+- [Write-up](docs/WRITEUP.md): the problem, the approach, what failed, and how it was measured
+- [Test set and results](docs/TEST_SET.md): 33 test cases with expected vs. actual answers (31 right, 2 wrong)
+- [Responsible use](docs/RESPONSIBLE_USE.md): no personal data in prompts, sources cited, human approval before finalizing
+- Video walkthrough: _coming soon_
+
+## Run the tests
+
+```bash
+python tests/run_eval.py
+```

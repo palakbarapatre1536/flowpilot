@@ -33,7 +33,7 @@ Uploaded files are deleted right after analysis. Only aggregate counts (never ce
 - [Write-up](docs/WRITEUP.md): the problem, the approach, what failed, and how it was measured
 - [Test set and results](docs/TEST_SET.md): 33 test cases with expected vs. actual answers (31 right, 2 wrong)
 - [Responsible use](docs/RESPONSIBLE_USE.md): no personal data in prompts, sources cited, human approval before finalizing
-- Video walkthrough: _coming soon_
+- [Video walkthrough](https://drive.google.com/drive/folders/1lgguN47Qw9hcAuexu6vFyM26BwQx2V_y?usp=sharing)
 
 ## Run the tests
 

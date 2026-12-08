@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page %}reports{% endblock %}
+{% block heading %}Status reports{% endblock %}
+{% block content %}
+<p class="muted">Reports are never published or shared automatically. Download them yourself once reviewed.</p>
+<section class="card"><div class="table-wrap"><table><thead><tr><th>File</th><th>Date</th><th>Overall status</th><th>Review</th><th>Download</th></tr></thead>
+<tbody id="rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div></section>
+{% endblock %}

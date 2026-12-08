@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FlowPilot{% endblock %} · FlowPilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{% block page %}{% endblock %}" data-analysis-id="{% block aid %}{% endblock %}">
+{% set ep = request.endpoint %}
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="logo">F</span> FlowPilot</div>
+  <nav>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep == 'dashboard' }}">Dashboard</a>
+    <a href="{{ url_for('upload_page') }}" class="{{ 'active' if ep == 'upload_page' }}">Upload &amp; analyze</a>
+    <a href="{{ url_for('history_page') }}" class="{{ 'active' if ep in ('history_page', 'analysis_page') }}">History</a>
+    <a href="{{ url_for('reports_page') }}" class="{{ 'active' if ep == 'reports_page' }}">Reports</a>
+  </nav>
+  <p class="side-note">Spreadsheet data stays on this machine. Only aggregate counts are ever sent to an AI service.</p>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <h1>{% block heading %}{% endblock %}</h1>
+    <a class="btn primary" href="{{ url_for('upload_page') }}">New analysis</a>
+  </header>
+  <div class="content">{% block content %}{% endblock %}</div>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

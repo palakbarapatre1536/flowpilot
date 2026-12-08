@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card stat"><span>Files processed</span><strong id="sFiles">–</strong></div>
+  <div class="card stat"><span>Records analyzed</span><strong id="sRecords">–</strong></div>
+  <div class="card stat"><span>Valid records</span><strong id="sValid">–</strong></div>
+  <div class="card stat warn"><span>Exceptions detected</span><strong id="sExc">–</strong></div>
+</section>
+<section class="grid3">
+  <div class="card"><h2>Valid vs exceptions per file</h2><div class="chart"><canvas id="trendChart"></canvas></div></div>
+  <div class="card"><h2>Exceptions by severity</h2><div class="chart"><canvas id="sevChart"></canvas></div></div>
+  <div class="card"><h2>Review progress</h2><div class="chart"><canvas id="revChart"></canvas></div></div>
+</section>
+<section class="card">
+  <h2>Recent analyses</h2>
+  <div class="table-wrap"><table><thead><tr><th>File</th><th>Date</th><th>Records</th><th>Exceptions</th><th>Status</th><th></th></tr></thead>
+  <tbody id="recent"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody></table></div>
+</section>
+{% endblock %}

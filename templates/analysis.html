@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Analysis{% endblock %}
+{% block page %}analysis{% endblock %}
+{% block aid %}{{ aid }}{% endblock %}
+{% block heading %}Analysis results{% endblock %}
+{% block content %}
+<div id="loadError" class="alert error" hidden></div>
+<section class="card" id="head"></section>
+<section class="cards" id="summary"></section>
+<section class="grid2">
+  <div class="card"><h2>Major findings</h2><ul id="obs" class="list"></ul></div>
+  <div class="card"><h2>Recommended actions</h2><ul id="acts" class="list"></ul></div>
+</section>
+<section class="card">
+  <div class="row-between"><h2>Exceptions</h2>
+    <div class="filters">
+      <input type="search" id="fq" placeholder="Search row, issue, comment…" aria-label="Search exceptions">
+      <select id="fsev" aria-label="Severity"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select>
+      <select id="fst" aria-label="Review state"><option value="">All states</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Resolved</option></select>
+    </div></div>
+  <div class="table-wrap"><table class="ex"><thead><tr><th>Row</th><th>Severity</th><th>Issue</th><th>Record</th><th>Review</th><th>Actions</th></tr></thead>
+  <tbody id="exBody"></tbody></table></div>
+</section>
+<section class="card" id="finalCard"></section>
+{% endblock %}

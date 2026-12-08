@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+{% block page %}upload{% endblock %}
+{% block heading %}Upload &amp; analyze{% endblock %}
+{% block content %}
+<section class="card">
+  <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a spreadsheet">
+    <p><strong>Drop a spreadsheet here</strong> or click to browse</p>
+    <p class="muted">.csv, .xlsx or .xlsm · up to 5 MB</p>
+    <input type="file" id="fileInput" accept=".csv,.xlsx,.xlsm" hidden>
+  </div>
+  <div id="uploadError" class="alert error" hidden></div>
+  <p class="muted">No file handy? Download a sample:
+    <a href="{{ url_for('sample', name='sample_orders.xlsx') }}">sample_orders.xlsx</a> ·
+    <a href="{{ url_for('sample', name='sample_orders.csv') }}">sample_orders.csv</a></p>
+</section>
+<section class="card" id="previewCard" hidden>
+  <div class="row-between"><div><h2 id="pvName">Preview</h2><p class="muted" id="pvMeta"></p></div>
+  <button class="btn primary" id="analyzeBtn">Analyze spreadsheet</button></div>
+  <div class="table-wrap"><table><thead id="pvHead"></thead><tbody id="pvBody"></tbody></table></div>
+</section>
+{% endblock %}
